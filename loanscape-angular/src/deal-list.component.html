@@ -1,0 +1,29 @@
+<h2>LOANSCAPE - Deal Management</h2>
+
+<p *ngIf="loading">Chargement...</p>
+
+<p *ngIf="errorMessage">
+  {{ errorMessage }}
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Reference</th>
+      <th>Borrower</th>
+      <th>Currency</th>
+      <th>Amount</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let deal of deals">
+      <td>{{ deal.reference }}</td>
+      <td>{{ deal.borrowerName }}</td>
+      <td>{{ deal.currency }}</td>
+      <td>{{ deal.amount | number }}</td>
+      <td>{{ deal.status }}</td>
+    </tr>
+  </tbody>
+</table>
