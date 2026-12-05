@@ -1,5 +1,4 @@
-
-name: Angular CI/CD - GitHub Pages
+name: Angular CI - Build Only
 
 on:
   push:
@@ -17,10 +16,6 @@ jobs:
   build:
     name: Build Angular
     runs-on: ubuntu-latest
-
-    permissions:
-      contents: read
-      pages: read
 
     steps:
       - name: Checkout
@@ -49,46 +44,3 @@ jobs:
 
       - name: Build Angular
         run: npm run build -- --configuration production --base-href="$BASE_HREF"
-
-      - name: Prepare Pages artifact
-        if: github.event_name != 'pull_request'
-        run: |
-          INDEX_FILE=$(find dist -type f -name index.html -print -quit)
-
-          if [ -z "$INDEX_FILE" ]; then
-            echo "Erreur : index.html introuvable dans dist"
-            exit 1
-          fi
-
-          OUTPUT_DIR=$(dirname "$INDEX_FILE")
-          cp "$INDEX_FILE" "$OUTPUT_DIR/404.html"
-          echo "OUTPUT_DIR=$OUTPUT_DIR" >> "$GITHUB_ENV"
-
-      - name: Configure Pages
-        if: github.event_name != 'pull_request'
-        uses: actions/configure-pages@v5
-
-      - name: Upload Pages artifact
-        if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v4
-        with:
-          path: ${{ env.OUTPUT_DIR }}
-
-  deploy:
-    name: Deploy to GitHub Pages
-    needs: build
-    if: github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
-
-    permissions:
-      pages: write
-      id-token: write
-
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
-    steps:
-      - name: Deploy
-        id: deployment
-        uses: actions/deploy-pages@v4
