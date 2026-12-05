@@ -46,3 +46,4 @@ Thumbs.db
 node_modules/
 dist/
 .angular/
+node_modules
