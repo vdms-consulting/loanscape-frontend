@@ -1,4 +1,5 @@
 {
+<<<<<<< HEAD
   "name": "loanscape-frontend",
   "version": "0.0.0",
   "private": true,
@@ -34,3 +35,9 @@
     "vitest": "^4.0.8"
   }
 }
+=======
+  "devDependencies": {
+    "typescript": "~5.9.3"
+  }
+}
+>>>>>>> 45d0cbe34ca2c446dcf6980b3f62a042d1fb28c3
