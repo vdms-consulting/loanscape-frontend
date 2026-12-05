@@ -1,5 +1,43 @@
 {
+<<<<<<< HEAD
+  "name": "loanscape-frontend",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "start": "ng serve --host 0.0.0.0 --allowed-hosts localhost,127.0.0.1",
+    "build": "ng build",
+    "test": "ng test",
+    "ng": "ng",
+    "watch": "ng build --watch --configuration development"
+  },
+  "dependencies": {
+    "@angular/common": "^21.2.0",
+    "@angular/compiler": "^21.2.0",
+    "@angular/core": "^21.2.0",
+    "@angular/forms": "^21.2.0",
+    "@angular/platform-browser": "^21.2.0",
+    "@angular/platform-server": "^21.2.0",
+    "@angular/router": "^21.2.0",
+    "@angular/ssr": "^21.2.31",
+    "express": "^5.1.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^21.2.31",
+    "@angular/cli": "^21.2.31",
+    "@angular/compiler-cli": "^21.2.0",
+    "@types/express": "^5.0.1",
+    "@types/node": "^20.17.19",
+    "jsdom": "^28.0.0",
+    "prettier": "^3.8.1",
+    "typescript": "~5.9.3",
+    "vitest": "^4.0.8"
+  }
+}
+=======
   "devDependencies": {
     "typescript": "~5.9.3"
   }
 }
+>>>>>>> 45d0cbe34ca2c446dcf6980b3f62a042d1fb28c3
