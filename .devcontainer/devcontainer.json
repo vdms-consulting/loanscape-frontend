@@ -1,0 +1,12 @@
+{
+  "name": "LOANSCAPE Angular Development",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "forwardPorts": [4200],
+  "portsAttributes": {
+    "4200": {
+      "label": "Angular Application",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "postCreateCommand": "npm ci"
+}
