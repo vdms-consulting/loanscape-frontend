@@ -10,7 +10,8 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: read 
+  pages: read
 
 jobs:
   build:
