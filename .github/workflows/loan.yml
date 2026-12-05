@@ -1,3 +1,4 @@
+
 name: Angular CI/CD - GitHub Pages
 
 on:
@@ -10,44 +11,29 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read 
-  pages: read
+  contents: read
 
 jobs:
   build:
-    name: Build and Test Angular
+    name: Build Angular
     runs-on: ubuntu-latest
 
+    permissions:
+      contents: read
+      pages: read
+
     steps:
-      # 1. Recuperer le code
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      # 2. Installer Node.js
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
 
-      # 3. Mettre a jour npm
-      - name: Update npm
-        run: npm install -g npm@11.6.0
-
-      # 4. Verifier les versions
-      - name: Verify Node and npm
-        run: |
-          node -v
-          npm -v
-
-      # 5. Nettoyer le cache
-      - name: Clean npm cache
-        run: npm cache clean --force
-
-      # 6. Installer les dependances
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
-      # 7. Configurer le chemin GitHub Pages
       - name: Configure base href
         run: |
           if [[ "$GITHUB_REPOSITORY" == "$GITHUB_REPOSITORY_OWNER.github.io" ]]; then
@@ -58,36 +44,30 @@ jobs:
           fi
           echo "BASE_HREF=$BASE_HREF" >> "$GITHUB_ENV"
 
-      # 8. Executer les tests
-      - name: Run Angular tests
+      - name: Run tests
         run: npm test -- --watch=false
 
-      # 9. Compiler Angular
       - name: Build Angular
         run: npm run build -- --configuration production --base-href="$BASE_HREF"
 
-      # 10. Preparer les fichiers Pages
-      - name: Prepare GitHub Pages
+      - name: Prepare Pages artifact
         if: github.event_name != 'pull_request'
         run: |
           INDEX_FILE=$(find dist -type f -name index.html -print -quit)
 
           if [ -z "$INDEX_FILE" ]; then
-            echo "Erreur : index.html introuvable"
+            echo "Erreur : index.html introuvable dans dist"
             exit 1
           fi
 
           OUTPUT_DIR=$(dirname "$INDEX_FILE")
           cp "$INDEX_FILE" "$OUTPUT_DIR/404.html"
-
           echo "OUTPUT_DIR=$OUTPUT_DIR" >> "$GITHUB_ENV"
 
-      # 11. Configurer GitHub Pages
       - name: Configure Pages
         if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
 
-      # 12. Envoyer les fichiers compiles
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v4
@@ -109,7 +89,6 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
-      # 13. Deployer l'application
-      - name: Deploy to GitHub Pages
+      - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
