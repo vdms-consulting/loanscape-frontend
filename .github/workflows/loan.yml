@@ -14,26 +14,22 @@ permissions:
 
 jobs:
   build:
-    name: Build and Test Angular
+    name: Build Angular
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Recuperer le code
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # 2. Installer Node.js
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
 
-      # 3. Installer les dependances
+      # Installation corrigée
       - name: Install dependencies
-        run: npm ci
+        run: npm install
 
-      # 4. Configurer le chemin GitHub Pages
       - name: Configure base href
         run: |
           if [[ "$GITHUB_REPOSITORY" == "$GITHUB_REPOSITORY_OWNER.github.io" ]]; then
@@ -44,46 +40,40 @@ jobs:
           fi
           echo "BASE_HREF=$BASE_HREF" >> "$GITHUB_ENV"
 
-      # 5. Executer les tests
       - name: Run Angular tests
         run: npm test -- --watch=false
 
-      # 6. Compiler Angular en production
-      - name: Build Angular application
+      - name: Build Angular
         run: npm run build -- --configuration production --base-href="$BASE_HREF"
 
-      # 7. Preparer les fichiers GitHub Pages
-      - name: Prepare Pages artifact
-        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+      - name: Prepare Pages
+        if: github.event_name != 'pull_request'
         run: |
           INDEX_FILE=$(find dist -type f -name index.html -print -quit)
 
           if [ -z "$INDEX_FILE" ]; then
-            echo "Erreur : index.html introuvable dans dist/"
+            echo "index.html introuvable"
             exit 1
           fi
 
           OUTPUT_DIR=$(dirname "$INDEX_FILE")
           cp "$INDEX_FILE" "$OUTPUT_DIR/404.html"
-
           echo "OUTPUT_DIR=$OUTPUT_DIR" >> "$GITHUB_ENV"
 
-      # 8. Configurer GitHub Pages
-      - name: Configure GitHub Pages
-        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+      - name: Configure Pages
+        if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
 
-      # 9. Envoyer les fichiers compiles
-      - name: Upload Pages artifact
-        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+      - name: Upload artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v4
         with:
           path: ${{ env.OUTPUT_DIR }}
 
   deploy:
-    name: Deploy to GitHub Pages
+    name: Deploy GitHub Pages
     needs: build
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
 
     permissions:
@@ -95,7 +85,6 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
-      # 10. Deployer l'application
-      - name: Deploy to GitHub Pages
+      - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
