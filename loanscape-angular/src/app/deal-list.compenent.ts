@@ -1,7 +1,7 @@
 
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Deal, DealService } from '../../services/deal.service';
+import { Deal, DealService } from './services/deal.service';
 
 @Component({
   selector: 'app-deal-list',
@@ -25,11 +25,11 @@ export class DealListComponent implements OnInit {
     this.loading = true;
 
     this.dealService.findAll().subscribe({
-      next: (data) => {
+      next: (data: Deal[]) => {
         this.deals = data;
         this.loading = false;
       },
-      error: (error) => {
+      error: (error: unknown) => {
         this.errorMessage = 'Impossible de charger les deals.';
         this.loading = false;
         console.error(error);
