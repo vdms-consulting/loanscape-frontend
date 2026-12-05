@@ -87,7 +87,7 @@ type Section = 'overview' | 'counterparties' | 'deals' | 'loans';
           <section class="panel"><div class="panel-head"><div><h3>Tranches d'un deal</h3><p>Sélectionnez une opération pour consulter ses tranches.</p></div></div>
             <div class="toolbar"><label class="inline-label">Deal <select [value]="selectedDealId ?? ''" (change)="selectDeal($any($event.target).value)"><option value="">Sélectionner un deal</option><option *ngFor="let d of deals" [value]="d.id">{{ d.reference }} — {{ d.borrowerName }}</option></select></label></div>
             <div class="table-wrap"><table><thead><tr><th>Tranche</th><th>Principal</th><th>Taux</th><th>Échéance</th><th>Devise</th></tr></thead><tbody>
-              <tr *ngFor="let l of loans" [class.selected]="selectedLoanId===l.id" (click)="selectLoan(l)"><td class="strong">{{ l.tranche }}</td><td>{{ l.principal | number:'1.2-2' }}</td><td>{{ l.interestRate }} %</td><td>{{ l.maturityDate | date:'dd/MM/yyyy' }}</td><td>{{ l.currency }}</td></tr>
+              <tr *ngFor="let l of loans" [class.selected]="selectedLoan?.id === l.id" (click)="selectLoan(l)"><td class="strong">{{ l.tranche }}</td><td>{{ l.principal | number:'1.2-2' }}</td><td>{{ l.interestRate }} %</td><td>{{ l.maturityDate | date:'dd/MM/yyyy' }}</td><td>{{ l.currency }}</td></tr>
               <tr *ngIf="selectedDealId && !loans.length"><td colspan="5" class="empty">Aucune tranche pour ce deal.</td></tr>
             </tbody></table></div>
           </section>
