@@ -10,7 +10,7 @@ type Section = 'overview' | 'counterparties' | 'deals' | 'loans';
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, CurrencyPipe, DatePipe],
+  imports: [CommonModule, DatePipe, ReactiveFormsModule],
   template: `
   <div class="shell">
     <aside class="sidebar">
@@ -81,7 +81,7 @@ type Section = 'overview' | 'counterparties' | 'deals' | 'loans';
               </form>
             </section>
           </div>
-        </ng-container> 
+        </ng-container>
 
         <ng-container *ngIf="section==='loans'">
           <section class="panel"><div class="panel-head"><div><h3>Tranches d'un deal</h3><p>Sélectionnez une opération pour consulter ses tranches.</p></div></div>
