@@ -10,7 +10,7 @@ type Section = 'overview' | 'counterparties' | 'deals' | 'loans';
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, CurrencyPipe, DatePipe],
+  imports: [CommonModule, DatePipe, ReactiveFormsModule],
   template: `
   <div class="shell">
     <aside class="sidebar">

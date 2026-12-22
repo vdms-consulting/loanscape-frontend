@@ -1,6 +1,6 @@
 {
   "/api": {
-    "target": "http://localhost:8080",
+    "target": "https://humble-space-robot-579vjr6jwxq349p4-8081.app.github.dev",
     "secure": false,
     "changeOrigin": true
   }
